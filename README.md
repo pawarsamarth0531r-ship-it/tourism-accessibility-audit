@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Tourism Accessibility Audit
 
 ## Project Overview
@@ -117,7 +116,4 @@ node --test tests/tests/api.test.js
 
 ## Author
 
-Tourism Accessibility Audit Project 
-=======
-# tourism-accessibility-audit
->>>>>>> 6c48ae9a5d5a309bae833ec80963764736d16068
+Tourism Accessibility Audit Project
