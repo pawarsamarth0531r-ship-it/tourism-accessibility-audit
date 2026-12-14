@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tourism Accessibility Audit</title>
+    <link rel="stylesheet" href="cloth.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Tourism Accessibility Audit</h1>
+        <p class="top">Website accessibility and performance evaluation</p>
+    </header>
+
+    <main>
+
+        <section>
+            <h2>Website Audited</h2>
+            <p>Ministry of Tourism, Government of India</p>
+
+            <a href="https://tourism.gov.in/"
+               target="_blank"
+               rel="noopener noreferrer">
+                Visit Official Website
+            </a>
+        </section>
+
+        <section>
+            <h2>Lighthouse Scores</h2>
+
+            <div class="scores">
+
+                <div class="score">
+                    <h3>48</h3>
+                    <p>Performance</p>
+                </div>
+
+                <div class="score">
+                    <h3>97</h3>
+                    <p>Accessibility</p>
+                </div>
+
+                <div class="score">
+                    <h3>100</h3>
+                    <p>Best Practices</p>
+                </div>
+
+                <div class="score">
+                    <h3>100</h3>
+                    <p>SEO</p>
+                </div>
+
+            </div>
+        </section>
+
+        <section>
+            <h2>Audit Findings</h2>
+
+            <div id="issues" aria-live="polite" aria-busy="true">
+                Loading audit findings...
+            </div>
+        </section>
+
+        <section>
+            <h2>Project Objective</h2>
+
+            <p>
+                The objective of this project is to evaluate
+                website accessibility, identify issues and
+                suggest improvements for better usability
+                and performance.
+            </p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Tourism Accessibility Audit Project | 2026</p>
+    </footer>
+
+    <script>
+
+        const API_URL = "http://localhost:3000/api/issues";
+
+        async function loadIssues() {
+
+            const container = document.getElementById("issues");
+
+            container.setAttribute("aria-busy", "true");
+            container.textContent = "Loading audit findings...";
+
+            try {
+
+                const response = await fetch(API_URL);
+
+                if (!response.ok) {
+                    throw new Error("Failed to fetch audit findings");
+                }
+
+                const issues = await response.json();
+
+                if (!Array.isArray(issues)) {
+                    throw new Error("Invalid API data");
+                }
+
+                container.replaceChildren();
+
+                if (issues.length === 0) {
+                    container.textContent = "No audit findings available.";
+                    return;
+                }
+
+                issues.forEach(issue => {
+
+                    const card = document.createElement("article");
+                    card.className = "issue-card";
+
+                    const title = document.createElement("h3");
+                    title.textContent = issue.title || "Untitled Issue";
+
+                    const priority = document.createElement("p");
+                    priority.textContent =
+                        "Priority: " + (issue.priority || "Not specified");
+
+                    if (issue.priority === "High") {
+                        priority.className = "priority-high";
+                    } else if (issue.priority === "Medium") {
+                        priority.className = "priority-medium";
+                    }
+
+                    const status = document.createElement("p");
+                    status.textContent =
+                        "Status: " + (issue.status || "Unknown");
+
+                    const description = document.createElement("p");
+                    description.textContent =
+                        issue.description || "No description available.";
+
+                    card.append(title, priority, status, description);
+
+                    container.appendChild(card);
+
+                });
+
+            } catch (error) {
+
+                console.error("API Error:", error);
+
+                container.textContent =
+                    "Unable to load audit findings. Please check the backend server.";
+
+            } finally {
+
+                container.setAttribute("aria-busy", "false");
+
+            }
+
+        }
+
+        document.addEventListener("DOMContentLoaded", loadIssues);
+
+    </script>
+
+</body>
+</html>
